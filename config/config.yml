@@ -4,16 +4,28 @@ rest:
   port: 443
   nameSpace: /server
 
+# Item Config
+item:
+  edit:
+    undoTimeout: 10000 # 10 seconds
+  # Show the item access status label in items lists
+  showAccessStatuses: false
+  bitstream:
+    # Number of entries in the bitstream list in the item view page.
+    # Rounded to the nearest size in the list of selectable sizes on the
+    # settings menu.  See pageSizeOptions in 'pagination-component-options.model.ts'.
+    pageSize: 20
+
 themes:
   - name: gallatin-syllabi
     extends: fda
     handle: 2451/34841
-      
-      
+
+
   - name: fda
     headTags:
       - tagName: link
-        attributes: 
+        attributes:
           rel: icon
           href: https://cdn.library.nyu.edu/images/favicon.ico # Path to your favicon file
           sizes: any
