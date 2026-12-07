@@ -142,3 +142,21 @@ li:first-of-type .fda-syllabus-header {
 .ds-menu-item[href*="/browse/subject"] {
   display: none !important;
 }
+
+// Full item record: field names at the top of tall rows, as in DSpace 8
+// (DSpace 9 centers all table cells vertically)
+ds-base-full-item-page .table th,
+ds-base-full-item-page .table td {
+  vertical-align: top;
+}
+
+// Browse pages, "Search the repository" box: half width from md up and no extra gap above
+// the hint text, as in DSpace 8. In Bootstrap 5 .input-group (width: 100%) overrides col-md-6,
+// and DSpace 9 replaced .form-group with .mb-3 on the same element.
+ds-starts-with-text .row > .input-group {
+  margin-bottom: 0 !important;
+
+  @include media-breakpoint-up(md) {
+    width: 50%;
+  }
+}

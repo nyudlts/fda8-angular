@@ -95,6 +95,10 @@ $small-font-size: 80%;
 $body-secondary-color: #6c757d;
 // Striped table rows, e.g. full item page metadata (Bootstrap 5 uses $table-striped-bg, not $table-accent-bg)
 $table-striped-bg: #f8f9fa;
+// Table cells, e.g. item page metadata (Bootstrap 5: .5rem padding and black "emphasis" text)
+$table-cell-padding-y: .75rem;
+$table-cell-padding-x: .75rem;
+$table-color: #343a40;
 // Horizontal rules (Bootstrap 5: current color at 25% opacity)
 $hr-color: #000;
 $hr-opacity: .1;
