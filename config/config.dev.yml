@@ -363,7 +363,7 @@ item:
     # Number of entries in the bitstream list in the item view page.
     # Rounded to the nearest size in the list of selectable sizes on the
     # settings menu.  See pageSizeOptions in 'pagination-component-options.model.ts'.
-    pageSize: 5
+    pageSize: 20
 
 # Community Page Config
 community:
