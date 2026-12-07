@@ -134,12 +134,9 @@ li:first-of-type .fda-syllabus-header {
     }
   }
 }
-
-#expandable-navbar-section-browse_global {
-
-  a[href*="topic"],
-  a[href*="semester"],
-  a[href*="subject"] {
-    display: none !important;
-  }
+// DSpace 9 generates navbar section ids (e.g. "public_1_0"), so match the browse links themselves
+.ds-menu-item[href*="/browse/topic"],
+.ds-menu-item[href*="/browse/semester"],
+.ds-menu-item[href*="/browse/subject"] {
+  display: none !important;
 }
