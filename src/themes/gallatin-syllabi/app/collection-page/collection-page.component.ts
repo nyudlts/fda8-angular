@@ -1,7 +1,4 @@
-import {
-  AsyncPipe,
-  NgIf,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -36,22 +33,20 @@ import { VarDirective } from '../../../../app/shared/utils/var.directive';
     fadeIn,
     fadeInOut,
   ],
-  standalone: true,
   imports: [
-    ThemedComcolPageContentComponent,
-    ErrorComponent,
-    NgIf,
-    ThemedLoadingComponent,
-    TranslateModule,
-    VarDirective,
     AsyncPipe,
     ComcolPageHeaderComponent,
     ComcolPageLogoComponent,
-    ThemedComcolPageHandleComponent,
     DsoEditMenuComponent,
-    ThemedComcolPageBrowseByComponent,
+    ErrorComponent,
     ObjectCollectionComponent,
     RouterOutlet,
+    ThemedComcolPageBrowseByComponent,
+    ThemedComcolPageContentComponent,
+    ThemedComcolPageHandleComponent,
+    ThemedLoadingComponent,
+    TranslateModule,
+    VarDirective,
   ],
 })
 /**

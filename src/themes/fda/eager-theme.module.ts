@@ -50,8 +50,8 @@ const DECLARATIONS = [
     TranslateModule,
     FormsModule,
     ...DECLARATIONS,
+    SubmissionSectionAccessibilityComponent,
   ],
-  declarations: [SubmissionSectionAccessibilityComponent],
   exports: [
     SubmissionSectionAccessibilityComponent,
   ],

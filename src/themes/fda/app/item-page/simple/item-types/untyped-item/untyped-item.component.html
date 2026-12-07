@@ -1,8 +1,11 @@
 <div class="item-page-content">
 
-  <ds-results-back-button *ngIf="showBackButton$ | async" [back]="back"></ds-results-back-button>
+  @if (showBackButton$ | async) {
+<ds-results-back-button [back]="back"></ds-results-back-button>
+}
 
-  <div class="row" *ngIf="iiifEnabled">
+  @if (iiifEnabled) {
+<div class="row">
     <div class="col-12">
       <ds-mirador-viewer id="iiif-viewer"
                          [object]="object"
@@ -11,6 +14,7 @@
       </ds-mirador-viewer>
     </div>
   </div>
+}
 
   <!-- Item Display Section -->
   <section class="fda-individual-item">
@@ -18,35 +22,45 @@
     <table class="table itemDisplayTable">
       <tbody>
       <!-- Dynamic fields based on collection config -->
-      <ng-container *ngFor="let fieldConfig of collectionConfig.fields">
+      @for (fieldConfig of collectionConfig.fields; track fieldConfig) {
+
 
         <!-- Title field (special handling) -->
-        <tr *ngIf="fieldConfig.field === 'dc.title' && hasFieldValue(fieldConfig)" class="item-title">
+        @if (fieldConfig.field === 'dc.title' && hasFieldValue(fieldConfig)) {
+<tr class="item-title">
           <td class="metadataFieldLabel">{{getI18nKey(fieldConfig.labelKey) | translate}}:&nbsp;</td>
           <td class="metadataFieldValue">
             <h1 class="page-title">{{getFirstFieldValue(fieldConfig)}}</h1>
           </td>
         </tr>
+}
 
         <!-- Authors field -->
-        <tr *ngIf="fieldConfig.type === 'authors' && hasFieldValue(fieldConfig)">
+        @if (fieldConfig.type === 'authors' && hasFieldValue(fieldConfig)) {
+<tr>
           <td  class="metadataFieldLabel">
             {{getI18nKey(fieldConfig.labelKey) | translate}}:
           </td>
           <td class="metadataFieldValue">
-            <ng-container *ngFor="let author of getFieldValues(fieldConfig); let last = last">
+            @for (author of getFieldValues(fieldConfig); track author; let last = $last) {
+
               <a [routerLink]="['/search']"
                  [queryParams]="{'f.author': author + ',equals'}"
                  [title]="'Search for items by ' + author">
                 {{author}}
               </a>
-              <ng-container *ngIf="!last">; </ng-container>
-            </ng-container>
+              @if (!last) {
+; 
+}
+            
+}
           </td>
         </tr>
+}
 
         <!-- URI fields -->
-        <tr *ngIf="fieldConfig.type === 'uri' && fieldConfig.field !== 'dc.title' && hasFieldValue(fieldConfig)">
+        @if (fieldConfig.type === 'uri' && fieldConfig.field !== 'dc.title' && hasFieldValue(fieldConfig)) {
+<tr>
           <td class="metadataFieldLabel">{{getI18nKey(fieldConfig.labelKey) | translate}}:&nbsp;</td>
           <td class="metadataFieldValue">
             <a [href]="getFirstFieldValue(fieldConfig)" target="_blank">
@@ -54,29 +68,39 @@
             </a>
           </td>
         </tr>
+}
 
         <!-- Text fields (with separator for multiple values) -->
-        <tr *ngIf="fieldConfig.type === 'text' && fieldConfig.field !== 'dc.title' && hasFieldValue(fieldConfig)">
+        @if (fieldConfig.type === 'text' && fieldConfig.field !== 'dc.title' && hasFieldValue(fieldConfig)) {
+<tr>
           <td class="metadataFieldLabel">{{getI18nKey(fieldConfig.labelKey) | translate}}:&nbsp;</td>
           <td class="metadataFieldValue">
-            <ng-container *ngIf="fieldConfig.separator; else singleValue">
+            @if (fieldConfig.separator) {
+
               {{getFieldValues(fieldConfig).join(fieldConfig.separator)}}
-            </ng-container>
-            <ng-template #singleValue>
+            
+} @else {
+
               {{getFirstFieldValue(fieldConfig)}}
-            </ng-template>
+            
+}
+            
           </td>
         </tr>
+}
 
         <!-- Date fields -->
-        <tr *ngIf="fieldConfig.type === 'date' && hasFieldValue(fieldConfig)">
+        @if (fieldConfig.type === 'date' && hasFieldValue(fieldConfig)) {
+<tr>
           <td class="metadataFieldLabel">{{getI18nKey(fieldConfig.labelKey) | translate}}:&nbsp;</td>
           <td class="metadataFieldValue">
             {{getFirstFieldValue(fieldConfig)}}
           </td>
         </tr>
+}
 
-      </ng-container>
+      
+}
 
       <!-- Appears in Collections -->
       <tr>

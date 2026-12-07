@@ -12,7 +12,7 @@ import {
   TranslateLoader,
   TranslateModule,
 } from '@ngx-translate/core';
-import { of as observableOf } from 'rxjs';
+import { of } from 'rxjs';
 
 import { JsonPatchOperationsBuilder } from '../../../../../../app/core/json-patch/builder/json-patch-operations-builder';
 import { TranslateLoaderMock } from '../../../../../../app/shared/mocks/translate-loader.mock';
@@ -60,11 +60,11 @@ describe('SubmissionSectionAccessibilityComponent', () => {
       'remove',
     ]);
 
-    sectionsService.isSectionReadOnly.and.returnValue(observableOf(false));
+    sectionsService.isSectionReadOnly.and.returnValue(of(false));
 
     TestBed.configureTestingModule({
-      declarations: [SubmissionSectionAccessibilityComponent],
       imports: [
+        SubmissionSectionAccessibilityComponent,
         FormsModule,
         TranslateModule.forRoot({
           loader: {
@@ -104,7 +104,7 @@ describe('SubmissionSectionAccessibilityComponent', () => {
     });
 
     it('should set isDisabled when read-only', () => {
-      sectionsService.isSectionReadOnly.and.returnValue(observableOf(true));
+      sectionsService.isSectionReadOnly.and.returnValue(of(true));
 
       component.onSectionInit();
 

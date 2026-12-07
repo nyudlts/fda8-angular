@@ -1,8 +1,10 @@
 <div class="container">
   <div class="collection-page"
        *ngVar="(collectionRD$ | async) as collectionRD">
-    <div *ngIf="collectionRD?.hasSucceeded" @fadeInOut>
-      <div *ngIf="collectionRD?.payload as collection">
+    @if (collectionRD?.hasSucceeded) {
+<div @fadeInOut>
+      @if (collectionRD?.payload; as collection) {
+<div>
         <div class="d-flex flex-row border-bottom mb-4 pb-4">
           <header class="comcol-header me-auto">
             <!-- Collection Name -->
@@ -10,10 +12,12 @@
                 [name]="dsoNameService.getName(collection)">
             </ds-comcol-page-header>
             <!-- Collection logo -->
-            <ds-comcol-page-logo *ngIf="logoRD$"
+            @if (logoRD$) {
+<ds-comcol-page-logo
                                  [logo]="(logoRD$ | async)?.payload"
                                  [alternateText]="'collection.logo' | translate">
             </ds-comcol-page-logo>
+}
 
             <!-- Handle -->
             <ds-comcol-page-handle
@@ -43,18 +47,26 @@
 
           <router-outlet></router-outlet>
         </section>
-        <footer *ngIf="collection.copyrightText" class="border-top my-5 pt-4">
+        @if (collection.copyrightText) {
+<footer class="border-top my-5 pt-4">
           <!-- Copyright -->
           <ds-comcol-page-content
               [content]="collection.copyrightText"
               [hasInnerHtml]="true">
           </ds-comcol-page-content>
         </footer>
+}
       </div>
+}
     </div>
-    <ds-error *ngIf="collectionRD?.hasFailed"
+}
+    @if (collectionRD?.hasFailed) {
+<ds-error
               message="{{'error.collection' | translate}}"></ds-error>
-    <ds-loading *ngIf="collectionRD?.isLoading"
+}
+    @if (collectionRD?.isLoading) {
+<ds-loading
                        message="{{'loading.collection' | translate}}"></ds-loading>
+}
   </div>
 </div>

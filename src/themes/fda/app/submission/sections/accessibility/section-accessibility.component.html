@@ -46,9 +46,11 @@
     </div>
 
     <!-- Error message - shows when not checked and user tries to proceed -->
-    <div *ngIf="!granted" class="alert alert-danger" style="margin-top: 1rem;">
+    @if (!granted) {
+<div class="alert alert-danger" style="margin-top: 1rem;">
       <i class="fas fa-exclamation-triangle"></i>
       {{ 'error.validation.accessibility.required' | translate }}
     </div>
+}
   </div>
 </div>

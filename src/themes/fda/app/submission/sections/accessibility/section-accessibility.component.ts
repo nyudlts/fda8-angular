@@ -4,10 +4,13 @@ import {
   Component,
   Inject,
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import {
+  TranslateModule,
+  TranslateService,
+} from '@ngx-translate/core';
 import {
   Observable,
-  of as observableOf,
+  of,
   Subscription,
 } from 'rxjs';
 import {
@@ -34,7 +37,9 @@ import { SubmissionService } from '../../../../../../app/submission/submission.s
 */
 @Component({
   selector: 'ds-submission-section-accessibility',
-  standalone: false,
+  imports: [
+    TranslateModule,
+  ],
   styleUrls: ['./section-accessibility.component.scss'],
   templateUrl: './section-accessibility.component.html',
 })
@@ -119,7 +124,7 @@ export class SubmissionSectionAccessibilityComponent extends SectionModelCompone
 
     // Return granted status
     // If false, DSpace will block user from proceeding
-    return observableOf(this.granted);
+    return of(this.granted);
   }
 
   public onGrantedChange(event: any): void {

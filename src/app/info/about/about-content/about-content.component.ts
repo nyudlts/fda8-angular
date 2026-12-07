@@ -6,8 +6,10 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'ds-about-content',
   templateUrl: './about-content.component.html',
   styleUrls: ['./about-content.component.scss'],
-  standalone: true,
-  imports: [RouterLink, TranslateModule],
+  imports: [
+    RouterLink,
+    TranslateModule,
+  ],
 })
 /**
  * Component displaying the contents of the about Statement

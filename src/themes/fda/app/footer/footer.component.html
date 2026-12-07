@@ -14,22 +14,30 @@
         <li>
           <a routerLink="info/about" fragment="rights">Rights</a>
         </li>
-        <li *ngIf="showPrivacyPolicy">
+        @if (showPrivacyPolicy) {
+<li>
           <a class="btn text-white" routerLink="info/privacy" role="link" tabindex="0">{{ 'footer.link.privacy-policy' | translate}}</a>
         </li>
-        <li *ngIf="showEndUserAgreement">
+}
+        @if (showEndUserAgreement) {
+<li>
           <a class="btn text-white" routerLink="info/end-user-agreement" role="link" tabindex="0">{{ 'footer.link.end-user-agreement' | translate}}</a>
         </li>
-        <li *ngIf="showSendFeedback$ | async">
+}
+        @if (showSendFeedback$ | async) {
+<li>
           <a routerLink="info/feedback">{{ 'footer.link.feedback' | translate}}</a>
         </li>
+}
       </ul>
     </div>
-    <div *ngIf="coarLdnEnabled$ | async" class="notify-enabled text-white">
+    @if (coarLdnEnabled$ | async) {
+<div class="notify-enabled text-white">
       <a class="coar-notify-support-route" routerLink="info/coar-notify-support" role="link" tabindex="0">
         <img class="n-coar" src="assets/images/n-coar.svg" [attr.alt]="'menu.header.image.logo' | translate" />
         {{ 'footer.link.coar-notify-support' | translate }}
       </a>
     </div>
+}
   </div>
 </footer>

@@ -1,5 +1,6 @@
 <ng-container *ngVar="(communitiesRD$ | async) as communitiesRD">
-  <div *ngIf="communitiesRD?.hasSucceeded ">
+  @if (communitiesRD?.hasSucceeded ) {
+<div>
     <h2>
       {{'home.top-level-communities.head' | translate}}
     </h2>
@@ -14,5 +15,10 @@
 
   </ds-viewable-collection>
 </div>
-<ds-error *ngIf="communitiesRD?.hasFailed " message="{{'error.top-level-communities' | translate}}"></ds-error>
-<ds-loading *ngIf="communitiesRD?.isLoading " message="{{'loading.top-level-communities' | translate}}"></ds-loading></ng-container>
+}
+@if (communitiesRD?.hasFailed ) {
+<ds-error message="{{'error.top-level-communities' | translate}}"></ds-error>
+}
+@if (communitiesRD?.isLoading ) {
+<ds-loading message="{{'loading.top-level-communities' | translate}}"></ds-loading>
+}</ng-container>

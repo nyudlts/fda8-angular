@@ -13,8 +13,9 @@ import { ComcolPageBrowseByComponent } from './comcol-page-browse-by.component';
   selector: 'ds-comcol-page-browse-by',
   styleUrls: [],
   templateUrl: '../../../../../../app/shared/theme-support/themed.component.html',
-  standalone: true,
-  imports: [ComcolPageBrowseByComponent],
+  imports: [
+    ComcolPageBrowseByComponent,
+  ],
 })
 export class ThemedComcolPageBrowseByComponent extends ThemedComponent<ComcolPageBrowseByComponent> {
   /**
