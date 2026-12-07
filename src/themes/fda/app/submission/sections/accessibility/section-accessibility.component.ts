@@ -34,6 +34,7 @@ import { SubmissionService } from '../../../../../../app/submission/submission.s
 */
 @Component({
   selector: 'ds-submission-section-accessibility',
+  standalone: false,
   styleUrls: ['./section-accessibility.component.scss'],
   templateUrl: './section-accessibility.component.html',
 })
