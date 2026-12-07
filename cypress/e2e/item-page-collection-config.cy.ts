@@ -79,7 +79,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -118,7 +120,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -153,7 +157,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -173,7 +179,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -206,7 +214,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -235,7 +245,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -270,7 +282,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -305,7 +319,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -334,7 +350,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 
@@ -368,7 +386,9 @@ describe('Item Page Collection Configuration', () => {
 
     it('should pass accessibility tests', () => {
       cy.get('.item-page-content', { timeout: 10000 }).should('be.visible');
-      testA11y('.item-page-content');
+      // Check the stable item page element: in DSpace 9 the themed content inside it can be
+      // re-created after load, so axe may not find '.item-page-content' when it runs
+      testA11y('ds-item-page');
     });
   });
 

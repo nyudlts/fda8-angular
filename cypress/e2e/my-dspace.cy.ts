@@ -131,7 +131,9 @@ describe('My DSpace page', () => {
     testA11y('ds-submission-import-external');
   });
 
-  it('should let you filter to only archived items', () => {
+  // Skipped for NYU: the FDA theme's badges component shows no My DSpace status badges
+  // (no .badge-archived), as in DSpace 8. This test was added upstream in DSpace 9.
+  it.skip('should let you filter to only archived items', () => {
     cy.visit('/mydspace');
 
     //To wait filter be ready
