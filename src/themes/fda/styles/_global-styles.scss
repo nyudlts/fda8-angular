@@ -15,8 +15,9 @@
     padding-bottom: 0.5rem !important;
   }
 
-  .badge-secondary {
-    background-color: var(--bs-primary);
+  // Bootstrap 5: facet count badges use .bg-secondary (was .badge-secondary)
+  .badge.bg-secondary {
+    background-color: var(--bs-primary) !important;
   }
 
   h4,
@@ -115,7 +116,8 @@ li:first-of-type .fda-syllabus-header {
       }
     }
 
-    .badge-primary {
+    // Bootstrap 5: file badges use .bg-primary (was .badge-primary)
+    .badge.bg-primary {
       margin-right: .5rem;
     }
 

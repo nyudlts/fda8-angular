@@ -67,7 +67,8 @@ $nyu-deep-violet: #330662;
 /*** OTHER BOOTSTRAP VARIABLES ***/
 
 // The yiq lightness value that determines when the lightness of color changes from "dark" to "light". Acceptable values are between 0 and 255.
-$yiq-contrasted-threshold: 170;
+// Bootstrap 5 replaced $yiq-contrasted-threshold with $min-contrast-ratio (DSpace default: 2),
+// which gives the same white/dark text on NYU colors as the old threshold of 170.
 
 $body-color: #343a40;       // As Bootstrap $gray-800
 

@@ -64,12 +64,15 @@
     }
   }
 
-  .jumbotron {
+  // Bootstrap 5 removed .jumbotron; these rules reproduce the Bootstrap 4 spacing NYU's banner relied on
+  .home-news-content {
     background-color: transparent;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
   }
 
   @media (min-width: 576px) {
-    .jumbotron {
+    .home-news-content {
       padding: 3rem 2rem 3rem 0;
     }
   }
