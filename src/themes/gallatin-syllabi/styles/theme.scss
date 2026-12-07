@@ -1,0 +1,3 @@
+// The gallatin-syllabi theme extends the fda theme and has no styles of its own.
+// DSpace 9 requires a CSS bundle for every configured theme, so this reuses the fda theme's styles.
+@import '../../fda/styles/theme.scss';

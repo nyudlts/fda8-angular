@@ -64,6 +64,11 @@
                 "inject": false,
                 "bundleName": "fda-theme"
               },
+              {
+                "input": "src/themes/gallatin-syllabi/styles/theme.scss",
+                "inject": false,
+                "bundleName": "gallatin-syllabi-theme"
+              },
               "node_modules/leaflet/dist/leaflet.css",
               "node_modules/leaflet.markercluster/dist/MarkerCluster.Default.css",
               "node_modules/leaflet.markercluster/dist/MarkerCluster.css"
