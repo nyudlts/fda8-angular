@@ -82,6 +82,35 @@ $table-hover-bg: #ced4da;   // As Bootstrap $gray-400
 
 $navbar-dark-color: #fff;
 
+/*** BOOTSTRAP 4 LOOK (DSpace 8) ON BOOTSTRAP 5 (DSpace 9) ***/
+// Bootstrap 5 changed these defaults; the values below are the Bootstrap 4 ones,
+// so community, collection, item and search pages keep their DSpace 8 layout and spacing.
+// No extra-wide (xxl, >= 1400px) container: pages stay 1140px wide as in Bootstrap 4
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1140px);
+// 30px grid gutters (Bootstrap 5: 1.5rem = 24px)
+$grid-gutter-width: 30px;
+// <small> text, e.g. dates and publishers in search results (Bootstrap 5: .875em)
+$small-font-size: 80%;
+// .text-muted, e.g. authors and abstracts in search results (Bootstrap 5: body color at 75%)
+$body-secondary-color: #6c757d;
+// Striped table rows, e.g. full item page metadata (Bootstrap 5 uses $table-striped-bg, not $table-accent-bg)
+$table-striped-bg: #f8f9fa;
+// Horizontal rules (Bootstrap 5: current color at 25% opacity)
+$hr-color: #000;
+$hr-opacity: .1;
+// Cards, e.g. grid view of search results (Bootstrap 5: 1rem)
+$card-spacer-x: 1.25rem;
+$card-spacer-y: 1.25rem;
+$card-cap-padding-y: .75rem;
+// List groups (Bootstrap 5: .5rem 1rem)
+$list-group-item-padding-y: .75rem;
+$list-group-item-padding-x: 1.25rem;
+// Dropdown items, e.g. sort and results-per-page menus (Bootstrap 5: 1rem)
+$dropdown-item-padding-x: 1.5rem;
+// Alerts (Bootstrap 5: 1rem)
+$alert-padding-y: .75rem;
+$alert-padding-x: 1.25rem;
+
 
 
 /*** CUSTOM DSPACE VARIABLES ***/
