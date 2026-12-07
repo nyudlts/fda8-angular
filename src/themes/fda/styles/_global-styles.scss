@@ -160,3 +160,13 @@ ds-starts-with-text .row > .input-group {
     width: 50%;
   }
 }
+
+// Search and browse results: no RSS feed button (the OpenSearch/RSS service itself stays enabled)
+ds-rss {
+  display: none !important;
+}
+
+// Full item record: no thumbnails in the file list; the file details take their place
+ds-base-item-page-full-file-section .file-section > .col-3:has(> ds-thumbnail) {
+  display: none;
+}

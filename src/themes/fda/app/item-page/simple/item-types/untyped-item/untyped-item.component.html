@@ -36,7 +36,7 @@
           <td class="metadataFieldValue">
             <ng-container *ngFor="let author of getFieldValues(fieldConfig); let last = last">
               <a [routerLink]="['/search']"
-                 [queryParams]="{query: author, f_author: author + ',equals'}"
+                 [queryParams]="{'f.author': author + ',equals'}"
                  [title]="'Search for items by ' + author">
                 {{author}}
               </a>
