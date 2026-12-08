@@ -1,0 +1,14 @@
+#
+# NYU: use a backend image built from NYU's backend repository (nyudlts/fda8) instead of
+# DSpace's published image, so e2e tests run against NYU's code and configuration
+# (e.g. the accessibility submission step, NYU's item-submission.xml and dspace.cfg).
+#
+# The image is built by the "Build NYU backend image" step in .github/workflows/build.yml.
+# Use together with docker-compose-ci.yml:
+#   docker compose -f docker/docker-compose-ci.yml -f docker/docker-compose-ci-nyu.yml up -d
+#
+services:
+  dspace:
+    image: nyu/dspace:nyu-9_x-test
+    # The image only exists locally (it is never pushed to a registry), so never try to pull it
+    pull_policy: never

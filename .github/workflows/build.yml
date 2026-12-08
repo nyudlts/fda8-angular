@@ -59,6 +59,12 @@ jobs:
       NODE_OPTIONS: '--max-old-space-size=4096'
       # Project name to use when running "docker compose" prior to e2e tests
       COMPOSE_PROJECT_NAME: 'ci'
+      # NYU: e2e tests run against a backend image built from this branch of nyudlts/fda8
+      # (see "Build NYU backend image" below and docker/docker-compose-ci-nyu.yml)
+      NYU_BACKEND_REPOSITORY: nyudlts/fda8
+      NYU_BACKEND_BRANCH: nyu_dev-9.4
+      # Both Docker Compose files used to run the backend for e2e tests
+      CI_COMPOSE_FILES: -f ./docker/docker-compose-ci.yml -f ./docker/docker-compose-ci-nyu.yml
       # Docker Registry to use for Docker compose scripts below.
       # On the upstream dspace/dspace-angular repository we use GitHub's Container Registry
       # (ghcr.io) to avoid aggressive rate limits at DockerHub. Forks cannot authenticate
@@ -120,11 +126,40 @@ jobs:
           CI: true
 
 
+      # NYU: build the backend image from NYU's backend repository instead of using DSpace's
+      # published image. No registry or credentials are involved: the repository is public,
+      # the image is only loaded into this job's Docker, and the GitHub Actions cache keeps the
+      # build layers, so the full Maven build (about 10 minutes) only runs after backend changes.
+      - name: Checkout NYU backend (${{ env.NYU_BACKEND_REPOSITORY }}@${{ env.NYU_BACKEND_BRANCH }})
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.NYU_BACKEND_REPOSITORY }}
+          ref: ${{ env.NYU_BACKEND_BRANCH }}
+          path: nyu-backend
+
+      # https://github.com/docker/setup-buildx-action
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      # https://github.com/docker/build-push-action
+      - name: Build NYU backend image (cached between runs)
+        uses: docker/build-push-action@v7
+        with:
+          context: ./nyu-backend
+          file: ./nyu-backend/Dockerfile.test
+          tags: nyu/dspace:nyu-9_x-test
+          # Load the image into this job's Docker for "docker compose"; never push it anywhere
+          load: true
+          push: false
+          # Reuse unchanged layers (incl. the Maven build stage) from earlier runs
+          cache-from: type=gha,scope=nyu-backend
+          cache-to: type=gha,scope=nyu-backend,mode=max
+
       # Using "docker compose" start backend using CI configuration
       # and load assetstore from a cached copy
       - name: Start DSpace REST Backend via Docker (for e2e tests)
         run: |
-          docker compose -f ./docker/docker-compose-ci.yml up -d
+          docker compose ${{ env.CI_COMPOSE_FILES }} up -d
           docker compose -f ./docker/cli.yml -f ./docker/cli.assetstore.yml run --rm dspace-cli
           docker container ls
 
@@ -304,7 +339,7 @@ jobs:
       - name: Export backend logs (on failure only)
         if: failure()
         run: |
-          docker compose -f ./docker/docker-compose-ci.yml logs > backend-logs-${{ matrix.node-version }}.txt
+          docker compose ${{ env.CI_COMPOSE_FILES }} logs > backend-logs-${{ matrix.node-version }}.txt
 
       # If any prior step errors out, upload backend logs to artifact
       - name: Upload backend logs to artifact (on failure only)
@@ -316,4 +351,4 @@ jobs:
           retention-days: 14
 
       - name: Shutdown Docker containers
-        run: docker compose -f ./docker/docker-compose-ci.yml down
+        run: docker compose ${{ env.CI_COMPOSE_FILES }} down
