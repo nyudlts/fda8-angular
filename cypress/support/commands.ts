@@ -50,6 +50,13 @@ declare global {
              * @returns Chainable reference to allow CSRF token to also be sent in header.
              */
             createCSRFCookie(): Chainable<any>;
+
+            /**
+             * NYU: tick the "NYU Digital Accessibility Policy" checkbox of the accessibility
+             * submission step, if the submission form has that step. Call it after the form
+             * has loaded (e.g. right after accepting the license), before depositing.
+             */
+            acknowledgeAccessibility(): typeof acknowledgeAccessibility;
         }
     }
 }
@@ -173,3 +180,23 @@ function createCSRFCookie(): Cypress.Chainable {
 }
 // Add as a Cypress command (i.e. assign to 'cy.createCSRFCookie')
 Cypress.Commands.add('createCSRFCookie', createCSRFCookie);
+
+/**
+ * NYU: tick the checkbox of the accessibility submission step (ds-submission-section-accessibility),
+ * which must be checked before an item can be deposited.
+ * The step only exists on a backend with NYU's AccessibilityStep and item-submission.xml. CI's backend
+ * (DSpace's published Docker image) has no such step, so there this command only logs a message.
+ */
+function acknowledgeAccessibility(): void {
+  cy.get('body').then(($body) => {
+    const checkbox = $body.find('ds-submission-section-accessibility input[type="checkbox"]');
+    if (checkbox.length > 0) {
+      cy.wrap(checkbox).check({ force: true });
+      cy.wrap(checkbox).should('be.checked');
+    } else {
+      cy.log('No accessibility step in this submission form');
+    }
+  });
+}
+// Add as a Cypress command (i.e. assign to 'cy.acknowledgeAccessibility')
+Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);

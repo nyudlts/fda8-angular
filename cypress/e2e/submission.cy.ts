@@ -127,6 +127,9 @@ describe('New Submission page', () => {
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
     cy.get('input#granted').check( { force: true } );
 
+    // NYU: acknowledge the accessibility policy (required before deposit when the step is configured)
+    cy.acknowledgeAccessibility();
+
     // Before using Cypress drag & drop, we have to manually trigger the "dragover" event.
     // This ensures our UI displays the dropzone that covers the entire submission page.
     // (For some reason Cypress drag & drop doesn't trigger this even itself & upload won't work without this trigger)
