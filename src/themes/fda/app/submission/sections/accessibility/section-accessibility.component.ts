@@ -15,6 +15,8 @@ import {
 } from 'rxjs';
 import {
   filter,
+  find,
+  map,
   take,
 } from 'rxjs/operators';
 
@@ -153,8 +155,18 @@ export class SubmissionSectionAccessibilityComponent extends SectionModelCompone
 
     console.log('Dispatching save for section:', this.sectionData.id);
 
-    // Dispatch save
-    this.submissionService.dispatchSaveSection(this.submissionId, this.sectionData.id);
+    // Dispatch save once no other save of this submission is running.
+    // Ticking the checkbox moves focus out of the previous section, which makes DSpace save the whole
+    // submission. A section save started while another save is still running is never sent, so the
+    // acknowledgement would stay unsaved until the next save or the deposit.
+    this.subs.push(
+      this.submissionService.getSubmissionObject(this.submissionId).pipe(
+        map((submission) => submission?.savePending === true),
+        find((savePending: boolean) => !savePending),
+      ).subscribe(() => {
+        this.submissionService.dispatchSaveSection(this.submissionId, this.sectionData.id);
+      }),
+    );
 
     // CRITICAL: Force section status update in the sections service
     // This tells DSpace that the section validity has changed

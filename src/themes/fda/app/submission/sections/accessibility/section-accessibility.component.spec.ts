@@ -12,7 +12,10 @@ import {
   TranslateLoader,
   TranslateModule,
 } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import {
+  BehaviorSubject,
+  of,
+} from 'rxjs';
 
 import { JsonPatchOperationsBuilder } from '../../../../../../app/core/json-patch/builder/json-patch-operations-builder';
 import { TranslateLoaderMock } from '../../../../../../app/shared/mocks/translate-loader.mock';
@@ -25,6 +28,7 @@ describe('SubmissionSectionAccessibilityComponent', () => {
   let fixture: ComponentFixture<SubmissionSectionAccessibilityComponent>;
   let sectionsService: any;
   let submissionService: any;
+  let submissionObject$: BehaviorSubject<any>;
   let operationsBuilder: any;
 
   const mockSectionData = {
@@ -52,8 +56,11 @@ describe('SubmissionSectionAccessibilityComponent', () => {
 
     submissionService = jasmine.createSpyObj('SubmissionService', [
       'dispatchSaveSection',
+      'getSubmissionObject',
       'getSubmissionScope',
     ]);
+    submissionObject$ = new BehaviorSubject<any>({ savePending: false });
+    submissionService.getSubmissionObject.and.returnValue(submissionObject$);
 
     operationsBuilder = jasmine.createSpyObj('JsonPatchOperationsBuilder', [
       'add',
@@ -158,6 +165,20 @@ describe('SubmissionSectionAccessibilityComponent', () => {
       component.onGrantedChange(event);
 
       expect(submissionService.dispatchSaveSection).toHaveBeenCalledWith(
+        mockSubmissionId,
+        'accessibility',
+      );
+    });
+
+    it('should wait for a running save to finish before dispatching save section', () => {
+      submissionObject$.next({ savePending: true });
+      const event = { target: { checked: true } };
+
+      component.onGrantedChange(event);
+      expect(submissionService.dispatchSaveSection).not.toHaveBeenCalled();
+
+      submissionObject$.next({ savePending: false });
+      expect(submissionService.dispatchSaveSection).toHaveBeenCalledOnceWith(
         mockSubmissionId,
         'accessibility',
       );
