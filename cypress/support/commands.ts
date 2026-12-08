@@ -213,8 +213,8 @@ Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);
  * Title and date issued are filled by the tests themselves, as in DSpace's own tests.
  */
 function fillNyuRequiredFields(): void {
-  cy.get('input#dc_contributor_author_CONCAT_FIRST_INPUT').type('Tester');
-  cy.get('input#dc_contributor_author_CONCAT_SECOND_INPUT').type('E2E');
+  cy.get('input[id$="dc_contributor_author_CONCAT_FIRST_INPUT"]').first().type('Tester');
+  cy.get('input[id$="dc_contributor_author_CONCAT_SECOND_INPUT"]').first().type('E2E');
   cy.get('textarea#dc_rights').type('Rights statement entered by e2e tests');
 }
 // Add as a Cypress command (i.e. assign to 'cy.fillNyuRequiredFields')
