@@ -217,6 +217,8 @@ describe('My DSpace page', () => {
     cy.get('#dc_date_issued_year').type(currentYear.toString());
     cy.get('input[name="dc.type"]').click();
     cy.get('.dropdown-menu').should('be.visible').contains('button', 'Other').click();
+    // NYU: author and rights are also required
+    cy.fillNyuRequiredFields();
     cy.get('#granted').check();
     // NYU: acknowledge the accessibility policy (required before deposit when the step is configured)
     cy.acknowledgeAccessibility();

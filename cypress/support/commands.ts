@@ -57,6 +57,12 @@ declare global {
              * has loaded (e.g. right after accepting the license), before depositing.
              */
             acknowledgeAccessibility(): typeof acknowledgeAccessibility;
+
+            /**
+             * NYU: fill the fields NYU's "traditionalpage1" submission form requires on top of
+             * DSpace's defaults (title and date issued): author (last, first name) and rights.
+             */
+            fillNyuRequiredFields(): typeof fillNyuRequiredFields;
         }
     }
 }
@@ -200,3 +206,16 @@ function acknowledgeAccessibility(): void {
 }
 // Add as a Cypress command (i.e. assign to 'cy.acknowledgeAccessibility')
 Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);
+
+/**
+ * NYU: fill the extra required fields of NYU's default submission form ("traditionalpage1"):
+ * author (a name field with separate last / first name inputs) and rights (dc.rights).
+ * Title and date issued are filled by the tests themselves, as in DSpace's own tests.
+ */
+function fillNyuRequiredFields(): void {
+  cy.get('input#dc_contributor_author_CONCAT_FIRST_INPUT').type('Tester');
+  cy.get('input#dc_contributor_author_CONCAT_SECOND_INPUT').type('E2E');
+  cy.get('textarea#dc_rights').type('Rights statement entered by e2e tests');
+}
+// Add as a Cypress command (i.e. assign to 'cy.fillNyuRequiredFields')
+Cypress.Commands.add('fillNyuRequiredFields', fillNyuRequiredFields);

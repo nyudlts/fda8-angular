@@ -21,11 +21,11 @@ describe('New Submission page', () => {
     // A Collection menu button should exist & it's value should be the selected collection
     cy.get('#collectionControlsMenuButton span').should('have.text', Cypress.env('DSPACE_TEST_SUBMIT_COLLECTION_NAME'));
 
-    // 4 sections should be visible by default
-    cy.get('div#section_traditionalpageone').should('be.visible');
-    cy.get('div#section_traditionalpagetwo').should('be.visible');
+    // NYU: the default ("traditional") process has one form page plus upload, license and accessibility
+    cy.get('div#section_traditionalpage1').should('be.visible');
     cy.get('div#section_upload').should('be.visible');
     cy.get('div#section_license').should('be.visible');
+    cy.get('div#section_accessibility').should('be.visible');
 
     // Test entire page for accessibility
     testA11y('ds-submission-edit',
@@ -68,7 +68,8 @@ describe('New Submission page', () => {
 
     // First section should have an exclamation error in the header
     // (as it has required fields)
-    cy.get('div#traditionalpageone-header i.fa-exclamation-circle').should('be.visible');
+    // NYU: the default process has a single form page, "traditionalpage1"
+    cy.get('div#traditionalpage1-header i.fa-exclamation-circle').should('be.visible');
 
     // Title field should have class "is-invalid" applied, as it's required
     cy.get('input#dc_title').should('have.class', 'is-invalid');
@@ -122,6 +123,8 @@ describe('New Submission page', () => {
     // Fill out all required fields (Title, Date)
     cy.get('input#dc_title').type('DSpace logo uploaded via e2e tests');
     cy.get('input#dc_date_issued_year').type('2022');
+    // NYU: author and rights are also required
+    cy.fillNyuRequiredFields();
 
     // Confirm the required license by checking checkbox
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
@@ -155,7 +158,9 @@ describe('New Submission page', () => {
     cy.get('ds-notification div.alert-success').should('be.visible');
   });
 
-  it('is possible to submit a new "Person" and that form passes accessibility', () => {
+  // Skipped for NYU: NYU's item-submission.xml has no entity (Person, Publication, ...) submission
+  // processes, so a Person submission gets NYU's default form instead of the Person form tested here.
+  it.skip('is possible to submit a new "Person" and that form passes accessibility', () => {
     // To submit a different entity type, we'll start from MyDSpace
     cy.visit('/mydspace');
 
