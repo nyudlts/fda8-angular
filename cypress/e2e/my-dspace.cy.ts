@@ -219,9 +219,10 @@ describe('My DSpace page', () => {
     cy.get('.dropdown-menu').should('be.visible').contains('button', 'Other').click();
     // NYU: author and rights are also required
     cy.fillNyuRequiredFields();
-    cy.get('#granted').check();
-    // NYU: acknowledge the accessibility policy (required before deposit)
+    // NYU: acknowledge the accessibility policy (required before deposit), before the license:
+    // a second section save started while the first is still running is never sent.
     cy.acknowledgeAccessibility();
+    cy.get('#granted').check();
 
     //Press deposit button
     cy.get('button[data-test="deposit"]').click();

@@ -126,12 +126,14 @@ describe('New Submission page', () => {
     // NYU: author and rights are also required
     cy.fillNyuRequiredFields();
 
+    // NYU: acknowledge the accessibility policy (required before deposit).
+    // Done before the license: both save their section right away, and a second section save started
+    // while the first is still running is never sent, so the accessibility save waits for its response.
+    cy.acknowledgeAccessibility();
+
     // Confirm the required license by checking checkbox
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
     cy.get('input#granted').check( { force: true } );
-
-    // NYU: acknowledge the accessibility policy (required before deposit)
-    cy.acknowledgeAccessibility();
 
     // Before using Cypress drag & drop, we have to manually trigger the "dragover" event.
     // This ensures our UI displays the dropzone that covers the entire submission page.
