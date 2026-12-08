@@ -12,3 +12,15 @@ services:
     image: nyu/dspace:nyu-9_x-test
     # The image only exists locally (it is never pushed to a registry), so never try to pull it
     pull_policy: never
+    # Same as docker-compose-ci.yml, plus "migrate force": the test database is already at the latest
+    # schema version, so "migrate ignored" runs no migration and therefore skips the callback that loads
+    # the metadata registries. "force" runs that callback, which adds NYU's fields from local-types.xml
+    # (e.g. local.accessibility.acknowledged, used by the accessibility submission step).
+    entrypoint:
+    - /bin/bash
+    - '-c'
+    - |
+      while (!</dev/tcp/dspacedb/5432) > /dev/null 2>&1; do sleep 1; done;
+      /dspace/bin/dspace database migrate ignored
+      /dspace/bin/dspace database migrate force
+      java -jar /dspace/webapps/server-boot.jar --dspace.dir=/dspace
