@@ -213,8 +213,14 @@ Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);
  * Title and date issued are filled by the tests themselves, as in DSpace's own tests.
  */
 function fillNyuRequiredFields(): void {
-  cy.get('input[id$="dc_contributor_author_CONCAT_FIRST_INPUT"]').first().type('Tester');
-  cy.get('input[id$="dc_contributor_author_CONCAT_SECOND_INPUT"]').first().type('E2E');
+  // The second (first name) input is disabled while the form updates after the last name is typed,
+  // so wait for each input to be enabled before typing (Cypress does not retry typing into a disabled input).
+  const lastName = 'input[id$="dc_contributor_author_CONCAT_FIRST_INPUT"]';
+  const firstName = 'input[id$="dc_contributor_author_CONCAT_SECOND_INPUT"]';
+  cy.get(lastName).first().should('be.enabled').type('Tester');
+  cy.get(lastName).first().should('have.value', 'Tester');
+  cy.get(firstName).first().should('be.enabled').type('E2E');
+  cy.get(firstName).first().should('have.value', 'E2E');
   cy.get('textarea#dc_rights').type('Rights statement entered by e2e tests');
 }
 // Add as a Cypress command (i.e. assign to 'cy.fillNyuRequiredFields')
