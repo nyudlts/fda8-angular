@@ -4,6 +4,21 @@ import { testA11y } from 'cypress/support/utils';
 describe('Collection Statistics Page', () => {
   const COLLECTIONSTATISTICSPAGE = '/statistics/collections/'.concat(Cypress.env('DSPACE_TEST_COLLECTION'));
 
+  // NYU: usage statistics are visible to administrators only
+  // (usage-statistics.authorization.admin.usage = true in the backend), so these tests log in as admin.
+  beforeEach(() => {
+    cy.login(Cypress.env('DSPACE_TEST_ADMIN_USER'), Cypress.env('DSPACE_TEST_ADMIN_PASSWORD'));
+  });
+
+  it('should not show "Statistics" to anonymous users on a Collection page', () => {
+    cy.clearAllCookies();
+    cy.clearAllLocalStorage();
+    cy.visit('/collections/'.concat(Cypress.env('DSPACE_TEST_COLLECTION')));
+    // Wait for the menu to be built (the browse section is always shown) before checking that Statistics is absent
+    cy.get('ds-navbar ds-expandable-navbar-section').should('exist');
+    cy.get('ds-navbar ds-link-menu-item a[data-test="link-menu-item.menu.section.statistics"]').should('not.exist');
+  });
+
   it('should load if you click on "Statistics" from a Collection page', () => {
     cy.visit('/collections/'.concat(Cypress.env('DSPACE_TEST_COLLECTION')));
     cy.get('ds-navbar ds-link-menu-item a[data-test="link-menu-item.menu.section.statistics"]').click();
