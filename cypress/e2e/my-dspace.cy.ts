@@ -220,7 +220,7 @@ describe('My DSpace page', () => {
     // NYU: author and rights are also required
     cy.fillNyuRequiredFields();
     cy.get('#granted').check();
-    // NYU: acknowledge the accessibility policy (required before deposit when the step is configured)
+    // NYU: acknowledge the accessibility policy (required before deposit)
     cy.acknowledgeAccessibility();
 
     //Press deposit button

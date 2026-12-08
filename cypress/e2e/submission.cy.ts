@@ -130,7 +130,7 @@ describe('New Submission page', () => {
     // (NOTE: requires "force:true" cause Cypress claims this checkbox is covered by its own <span>)
     cy.get('input#granted').check( { force: true } );
 
-    // NYU: acknowledge the accessibility policy (required before deposit when the step is configured)
+    // NYU: acknowledge the accessibility policy (required before deposit)
     cy.acknowledgeAccessibility();
 
     // Before using Cypress drag & drop, we have to manually trigger the "dragover" event.

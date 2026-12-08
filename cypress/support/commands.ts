@@ -53,7 +53,7 @@ declare global {
 
             /**
              * NYU: tick the "NYU Digital Accessibility Policy" checkbox of the accessibility
-             * submission step, if the submission form has that step. Call it after the form
+             * submission step and wait until the backend has saved it. Call it after the form
              * has loaded (e.g. right after accepting the license), before depositing.
              */
             acknowledgeAccessibility(): typeof acknowledgeAccessibility;
@@ -188,21 +188,25 @@ function createCSRFCookie(): Cypress.Chainable {
 Cypress.Commands.add('createCSRFCookie', createCSRFCookie);
 
 /**
- * NYU: tick the checkbox of the accessibility submission step (ds-submission-section-accessibility),
- * which must be checked before an item can be deposited.
- * The step only exists on a backend with NYU's AccessibilityStep and item-submission.xml. CI's backend
- * (DSpace's published Docker image) has no such step, so there this command only logs a message.
+ * NYU: tick the checkbox of the accessibility submission step (ds-submission-section-accessibility).
+ * NYU's backend refuses the deposit unless the item has local.accessibility.acknowledged = true,
+ * which is stored when the UI sends the PATCH "/sections/accessibility/granted". So this command
+ * waits for the checkbox to appear (retrying), ticks it, and waits for that PATCH to succeed.
+ * The e2e backend is built from NYU's backend (see docker/docker-compose-ci-nyu.yml), so the
+ * step is always present; if it is missing, the command fails instead of silently skipping it.
  */
 function acknowledgeAccessibility(): void {
-  cy.get('body').then(($body) => {
-    const checkbox = $body.find('ds-submission-section-accessibility input[type="checkbox"]');
-    if (checkbox.length > 0) {
-      cy.wrap(checkbox).check({ force: true });
-      cy.wrap(checkbox).should('be.checked');
-    } else {
-      cy.log('No accessibility step in this submission form');
+  // Only alias the PATCH request that actually contains the accessibility acknowledgement
+  cy.intercept('PATCH', '/server/api/submission/workspaceitems/*', (req) => {
+    if (JSON.stringify(req.body).includes('/sections/accessibility/granted')) {
+      req.alias = 'accessibilitySave';
     }
   });
+  cy.get('ds-submission-section-accessibility input[type="checkbox"]', { timeout: 10000 })
+    .scrollIntoView()
+    .check({ force: true });
+  cy.get('ds-submission-section-accessibility input[type="checkbox"]').should('be.checked');
+  cy.wait('@accessibilitySave').its('response.statusCode').should('eq', 200);
 }
 // Add as a Cypress command (i.e. assign to 'cy.acknowledgeAccessibility')
 Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);
