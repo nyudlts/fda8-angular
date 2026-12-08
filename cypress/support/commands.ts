@@ -196,22 +196,19 @@ Cypress.Commands.add('createCSRFCookie', createCSRFCookie);
  * step is always present; if it is missing, the command fails instead of silently skipping it.
  */
 function acknowledgeAccessibility(): void {
-  // Alias every PATCH of the workspace item, whatever its body, and log what was sent,
-  // so a failure shows whether the request was sent at all and what it contained.
+  // Alias only the PATCH of the workspace item that contains the accessibility acknowledgement
+  // (ticking the checkbox may first trigger a save of the other sections).
   cy.intercept({ method: 'PATCH', url: /\/server\/api\/submission\/workspaceitems\/\d+/ }, (req) => {
     const body = typeof req.body === 'string' ? req.body : JSON.stringify(req.body);
-    Cypress.log({ name: 'PATCH workspaceitem', message: body });
-  }).as('workspaceitemPatch');
+    if (body.includes('/sections/accessibility/granted')) {
+      req.alias = 'accessibilitySave';
+    }
+  });
   cy.get('ds-submission-section-accessibility input[type="checkbox"]', { timeout: 10000 })
     .scrollIntoView()
     .check({ force: true });
   cy.get('ds-submission-section-accessibility input[type="checkbox"]').should('be.checked');
-  cy.wait('@workspaceitemPatch', { timeout: 10000 }).then((interception) => {
-    const body = typeof interception.request.body === 'string'
-      ? interception.request.body : JSON.stringify(interception.request.body);
-    expect(body, 'PATCH body').to.contain('/sections/accessibility/granted');
-    expect(interception.response?.statusCode, 'PATCH status').to.eq(200);
-  });
+  cy.wait('@accessibilitySave', { timeout: 10000 }).its('response.statusCode').should('eq', 200);
 }
 // Add as a Cypress command (i.e. assign to 'cy.acknowledgeAccessibility')
 Cypress.Commands.add('acknowledgeAccessibility', acknowledgeAccessibility);
